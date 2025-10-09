@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 // Doel van deze opdracht: werken met verzamelingen (sets) van ARGB-kleuren (uint).
 // - We gebruiken HashSet<uint> zodat elke kleur maximaal 1x voorkomt.
@@ -9,10 +10,21 @@ namespace BAI
 {
     public class SetFuncs
     {
+        private static void ValidatePixelData(uint[] pixeldata)
+        {
+            if (pixeldata == null)
+                throw new ArgumentNullException(nameof(pixeldata), "Pixeldata mag niet null zijn.");
+
+            if (pixeldata.Length == 0)
+                throw new ArgumentException("Pixeldata mag niet leeg zijn.", nameof(pixeldata));
+        }
+
         // Maak een verzameling van ALLE unieke kleuren in het plaatje.
         // HashSet zorgt automatisch dat dubbele pixels niet dubbel worden opgeslagen (verwijderdt duplicates).
         public static HashSet<uint> AlleKleuren(uint[] pixeldata)
         {
+            ValidatePixelData(pixeldata);
+
             // Impliciet O(n): de HashSet-ctor loopt intern door de array en voegt toe.
             // We schrijven hier zelf geen loop.
             return new HashSet<uint>(pixeldata);
@@ -20,6 +32,8 @@ namespace BAI
 
         public static HashSet<uint> BlauwTinten(uint[] pixeldata)
         {
+            ValidatePixelData(pixeldata);
+
             // Selecteer alle kleuren waar blauw (B) groter is dan rood (R) én groen (G).
             // Maak een set voor alle pixels die meer blauw bevatten.
             // dan rood én groen. Dit noemen we blauwtinten.
@@ -45,6 +59,8 @@ namespace BAI
         // Selecteer alle "donkere" kleuren: totale helderheid laag -> R+G+B < 192.
         public static HashSet<uint> DonkereKleuren(uint[] pixeldata)
         {
+            ValidatePixelData(pixeldata);
+
             // Maak een set voor alle "donkere" kleuren.
             // Een kleur is donker als rood + groen + blauw < 192.
             // Dit betekent dat de totale helderheid laag is.
@@ -71,6 +87,8 @@ namespace BAI
         // van de opdracht mogen we GEEN loop/LINQ gebruiken, alleen set-operatoren gebruiken
         public static HashSet<uint> NietBlauwTinten(uint[] pixeldata)
         {
+            ValidatePixelData(pixeldata);
+
             // Start met alle unieke kleuren uit het plaatje.
             HashSet<uint> alle = AlleKleuren(pixeldata);
             
@@ -90,7 +108,8 @@ namespace BAI
         // Definitie: DonkereKleuren ∩ BlauwTinten => set-doorsnede (A n B).
         public static HashSet<uint> DonkerBlauwTinten(uint[] pixeldata)
         {
-           
+            ValidatePixelData(pixeldata);
+
             // Haal de twee deelverzamelingen op met de logica uit deel a.
             // Haal eerst de set met blauwtinten op. (BlauwTinten(pixeldata): B > R && B > G)
             HashSet<uint> blauw = BlauwTinten(pixeldata);

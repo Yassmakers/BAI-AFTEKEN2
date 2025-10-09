@@ -43,7 +43,7 @@
 
         public static byte BlauwWaarde(uint pixelvalue)
         {
-            return (byte)((pixelvalue & 0x000000FF) >> 0);
+            return (byte)(pixelvalue & 0x000000FF);
         }
 
         public static uint Steganografie(uint pixelvalue)
