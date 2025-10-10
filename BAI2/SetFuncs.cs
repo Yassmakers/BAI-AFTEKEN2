@@ -20,7 +20,7 @@ namespace BAI
         }
 
         // Maak een verzameling van ALLE unieke kleuren in het plaatje.
-        // HashSet zorgt automatisch dat dubbele pixels niet dubbel worden opgeslagen (verwijderdt duplicates).
+        // HashSet zorgt automatisch dat dubbele pixels niet dubbel worden opgeslagen (duplicates worden verwijderd).
         public static HashSet<uint> AlleKleuren(uint[] pixeldata)
         {
             ValidatePixelData(pixeldata);
