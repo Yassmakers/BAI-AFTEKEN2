@@ -108,19 +108,18 @@ namespace BAI
         // Definitie: DonkereKleuren ∩ BlauwTinten => set-doorsnede (A n B).
         public static HashSet<uint> DonkerBlauwTinten(uint[] pixeldata)
         {
+            // Controleert invoer: null -> ArgumentNullException, leeg -> ArgumentException.
             ValidatePixelData(pixeldata);
 
             // Haal de twee deelverzamelingen op met de logica uit deel a.
-            // Haal eerst de set met blauwtinten op. (BlauwTinten(pixeldata): B > R && B > G)
+            // Haal eerst de set met blauwtinten op. (BlauwTinten(pixeldata): B > R én B > G)
             HashSet<uint> blauw = BlauwTinten(pixeldata);
-            // Haal de set met donkere kleuren op. * DonkereKleuren(pixeldata): R+G+B < 192
+            // Haal de set met donkere kleuren op. DonkereKleuren(pixeldata): R+G+B < 192
             HashSet<uint> donker = DonkereKleuren(pixeldata);
 
-            // Neem de doorsnede (∩) van beide sets bewaar alleen elementen die in beide sets zitten.
-            // IntersectWith werkt IN-PLACE op de linkerset:
-            //   blauw := blauw ∩ donker
-            // Concreet: uit 'blauw' wordt alles verwijderd wat niet in 'donker' zit.
-            // 'donker' blijft ongewijzigd.
+            // Bereken de doorsnede (A ∩ B): alleen kleuren die in beide sets voorkomen.
+            // IntersectWith past 'blauw' direct aan (in-place): blauw = blauw n donker.
+            // De set 'donker' blijft ongewijzigd.
             blauw.IntersectWith(donker);
 
             // Nu bevat 'blauw' exact alle kleuren die in beide sets voorkomen:

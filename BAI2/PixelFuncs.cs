@@ -2,6 +2,7 @@
 {
     public class PixelFuncs
     {
+        // Retourneert de originele pixel ongewijzigd.
         public static uint FilterNiks(uint pixel)
         {
             return pixel;
@@ -17,35 +18,46 @@
 
         public static uint FilterGroen(uint pixel)
         {
-            // Zet groen (bits 15–8) op 0.
+            // Verwijdert het groene kanaal (bits 15–8).
+            // Masker: 11111111 11111111 00000000 11111111 = 0xFFFF00FF.
             return pixel & 0xFFFF00FF;
         }
 
         public static uint FilterBlauw(uint pixel)
         {
-            // Zet blauw (bits 7–0) op 0.
+            // Verwijdert het blauwe kanaal (bits 7–0).
+            // Masker: 11111111 11111111 11111111 00000000 = 0xFFFFFF00.
             return pixel & 0xFFFFFF00;
         }
 
         public static byte RoodWaarde(uint pixelvalue)
         {
-            // Haal rood (bits 23–16) eruit en schuif naar rechts.
-            // Masker 0x00FF0000 => haalt alleen rood over.
-            // Shift 16 bits naar rechts => zodat rood in de laagste 8 bits staat.
-            // Cast naar byte => rood past altijd in 0–255.
+            // Leest de waarde van het rode kanaal (bits 23–16).
+            // Stap 1: Masker 0x00FF0000 haalt alleen de rode bits eruit.
+            // Stap 2: >> 16 schuift die bits naar rechts tot ze in de onderste 8 bits staan.
+            // Stap 3: cast naar byte om de 0–255 waarde te krijgen.
             return (byte)((pixelvalue & 0x00FF0000) >> 16);
         }
 
+        // Leest de waarde van het groene kanaal (bits 15–8).
+        // Masker 0x0000FF00 en daarna >> 8 om het kanaal naar de onderste bits te schuiven.
         public static byte GroenWaarde(uint pixelvalue)
         {
             return (byte)((pixelvalue & 0x0000FF00) >> 8);
         }
 
+        // Leest de waarde van het blauwe kanaal (bits 7–0).
+        // Masker 0x000000FF hier geen shift nodig, want blauw zit al onderaan.
         public static byte BlauwWaarde(uint pixelvalue)
         {
             return (byte)(pixelvalue & 0x000000FF);
         }
 
+        // Toont een verborgen zwart-witbeeld dat in de rode bits is verstopt.
+        // Bit 16 (de minst significante bit van rood) bepaalt de kleur:
+        // - Bit16 = 1 → wit (0xFFFFFFFF)
+        // - Bit16 = 0 → zwart (0xFF000000)
+        // Hiermee maak je het verborgen plaatje zichtbaar.
         public static uint Steganografie(uint pixelvalue)
         {
             // Masker 0x00010000 => haalt alleen bit16 eruit.
